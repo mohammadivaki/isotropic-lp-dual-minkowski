@@ -37,23 +37,9 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 
 ## Formalization Notes
 
-The equality case of (2.5) on p. 4 requires an additive constant since every constant function gives equality. The correct condition is
-
-$$
-f(x)=c+\left\langle\frac{x}{h(x)},w\right\rangle.
-$$
-
-The formula in the paper holds when $f$ has zero mean with respect to $dV$. This does not affect Theorem 1.1 since Lemma 3.2 uses only the inequality.
-
-In the proof of Lemma 3.3 on p. 5, the last $\sum_i$ is superfluous since the inner product already includes the sum over $i$. The [correct identity](IsotropicDual/Radial.lean#L211-L228) is
-
-$$
-r^2|\nabla\log f|_g^2
-= \bigl(r(\log\varphi)'(r)\bigr)^2
-  \langle\bar\nabla\log r,hX\rangle.
-$$
-
-The statement of Lemma 3.3 and the proof of Theorem 1.1 are unchanged.
+1. **Equality in (2.5), p. 4.** [Equality holds](IsotropicDual/LocalBMEquality.lean#L156-L201) precisely for $f(x)=c+\langle x/h(x),w\rangle$. If $f$ has zero mean with respect to $dV$, then $c=0$, as in the paper. Lemma 3.2 uses only the inequality.
+2. **Theorem 3.1, p. 4.** In the [proof of (3.1)](IsotropicDual/Frame.lean#L59-L78), omit only the last $\sum_i$, immediately before the inner product with $hw$.
+3. **Lemma 3.3, p. 5.** In the [proof](IsotropicDual/Radial.lean#L211-L228), omit only the last $\sum_i$, immediately before $(r(\log\varphi)')^2$.
 
 ## Build and Verification
 
