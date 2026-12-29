@@ -45,6 +45,16 @@ $$
 
 The formula in the paper holds when $f$ has zero mean with respect to $dV$. This does not affect Theorem 1.1 since Lemma 3.2 uses only the inequality.
 
+In the proof of Lemma 3.3 on p. 5, the last $\sum_i$ is superfluous since the inner product already includes the sum over $i$. The [correct identity](IsotropicDual/Radial.lean#L211-L228) is
+
+$$
+r^2|\nabla\log f|_g^2
+= \bigl(r(\log\varphi)'(r)\bigr)^2
+  \langle\bar\nabla\log r,hX\rangle.
+$$
+
+The statement of Lemma 3.3 and the proof of Theorem 1.1 are unchanged.
+
 ## Build and Verification
 
 ```sh
