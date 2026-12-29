@@ -16,18 +16,7 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 
 ## Architecture
 
-**[Theorem 1.1](IsotropicDual/Sphere.lean).** Let $n\ge 2$. Suppose $\partial K$ is smooth and strictly convex, $h>0$ and
-
-$$
-h^{p-1}|Dh|^{n+1-q}\mathcal K=1.
-$$
-
-Then $\partial K$ is the unit sphere in either of the following cases.
-
-1. $-(n+1)<p\le -1$ and $n\le q\le n+1$.
-2. $-(n+1)\le p\le -n$ and $1\le q<n+1$.
-
-The [convex body formulation](IsotropicDual/Uniqueness.lean) gives $K=\overline B_1(0)$. We use the positively homogeneous extension of $h$ of degree one and write $X=Dh$ and $r=|X|$. The hypothesis `IsSmoothStrictlyConvex` means that $h$ is smooth away from the origin and $A[h]$ is positive definite.
+[**Theorem 1.1**](IsotropicDual/Sphere.lean) gives uniqueness of the unit sphere in both parameter ranges. The [proof](IsotropicDual/Uniqueness.lean) treats the first case directly and the second by polarity.
 
 ## Source Correspondence
 
@@ -48,13 +37,13 @@ The [convex body formulation](IsotropicDual/Uniqueness.lean) gives $K=\overline 
 
 ## Formalization Notes
 
-In the equality case of (2.5) on p. 4, one should allow an additive constant. Indeed, every constant function gives equality. The correct condition is
+The equality case of (2.5) on p. 4 requires an additive constant since every constant function gives equality. The correct condition is
 
 $$
 f(x)=c+\left\langle\frac{x}{h(x)},w\right\rangle.
 $$
 
-The formula in the paper holds if $\int f\,dV=0$. This does not affect Theorem 1.1, since only the inequality is used in Lemma 3.2.
+The formula in the paper holds when $f$ has zero mean with respect to $dV$. This does not affect Theorem 1.1 since Lemma 3.2 uses only the inequality.
 
 ## Build and Verification
 
