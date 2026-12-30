@@ -22,7 +22,7 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 
 [IsotropicDual.lean](IsotropicDual.lean) imports the project. The declarations belong to the namespace `IsotropicDual`.
 
-<details open>
+<details>
 <summary>Statements and proofs</summary>
 
 - **§2.1.** We recall the [support function identities](IsotropicDual/Geometry.lean) and prove the [polar identity (2.1)](IsotropicDual/Polar.lean). If $c$ denotes the constant in (1.1), the right-hand side of the [Monge–Ampère equation](IsotropicDual/Equation.lean) is $1/c$. In Theorem 1.1, $c=1$.
