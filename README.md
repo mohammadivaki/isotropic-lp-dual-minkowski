@@ -37,7 +37,7 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 
 ## Formalization Notes
 
-1. **Equality in (2.5), p. 4.** [Equality holds](IsotropicDual/LocalBMEquality.lean#L156-L201) precisely for $f(x)=c+\langle x/h(x),w\rangle$. If $f$ has zero mean with respect to $dV$, then $c=0$, as in the paper. Lemma 3.2 uses only the inequality.
+1. **Equality in (2.5), p. 4.** For general $f\in C^1(\mathbb{S}^n)$ without zero mean, [equality holds](IsotropicDual/LocalBMEquality.lean#L156-L201) for $f(x)=c+\langle x/h(x),w\rangle$ with an additive constant $c\in\mathbb R$ ($c=0$ when $\int f\thinspace dV=0$). Lemma 3.2 uses only the inequality.
 2. **Theorem 3.1, p. 4.** In the [proof of (3.1)](IsotropicDual/Frame.lean#L59-L78), omit only the last $\sum_i$, immediately before the inner product with $hw$.
 3. **Lemma 3.3, p. 5.** In the [proof](IsotropicDual/Radial.lean#L211-L228), omit only the last $\sum_i$, immediately before $(r(\log\varphi)')^2$.
 
