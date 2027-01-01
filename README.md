@@ -31,9 +31,9 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 - **§2.2** · We derive the [Gauss equation (2.2)](IsotropicDual/Gauss.lean) and prove that the [volume form is parallel](IsotropicDual/Parallel.lean). We compute the [conormal and the conjugate connection](IsotropicDual/Dual.lean). Taking the [trace of the difference of the connections](IsotropicDual/Trace.lean) yields [(2.4)](IsotropicDual/Connection.lean).
 - **Inequality (2.5)** · We prove the [local Brunn–Minkowski inequality](IsotropicDual/LocalBM.lean) for $C^1$ functions, its [equality case](IsotropicDual/LocalBMEquality.lean) and the [Laplacian estimate](IsotropicDual/Laplacian.lean) following it. The [trace and divergence formulas](IsotropicDual/LaplacianEquality.lean) yield the same operator.
 - **Theorem 3.1** · We apply (2.2) to $\langle X,w\rangle$ and use (2.4) in the [principal frame](IsotropicDual/Frame.lean) to obtain [(3.1)](IsotropicDual/Connection.lean). [Integration](IsotropicDual/Integration.lean) yields the second identity.
-- **Lemma 3.2** · With $f_k=f\langle X,E_k\rangle$, we sum the product rule over $k$ and integrate by parts against $f|X|^2$. We then use [(3.2) and (3.3)](IsotropicDual/Product.lean) and [apply (2.5) to each $f_k$](IsotropicDual/SmoothTests.lean).
+- **Lemma 3.2** · With $f_k=f\langle X,E_k\rangle$, we sum the product rule over $k$ and integrate by parts against $f|X|^2$. We then use [(3.2) and (3.3)](IsotropicDual/Product.lean) and [apply (2.5)](IsotropicDual/SmoothTests.lean) to each $f_k$.
 - **Lemma 3.3** · We differentiate $\log\varphi(r)$ in the [principal frame](IsotropicDual/Radial.lean). For $\varphi\in C^1$, we use the [integrated product rule](IsotropicDual/Tests.lean) in Lemma 3.2. For the power weight in Theorem 1.1 we use the $C^2$ calculation above.
-- **Theorem 1.1** · Taking $\alpha=q-n-1$ and $\varphi(r)=r^\alpha$, we obtain [(3.4)](IsotropicDual/Power.lean) since $\alpha(\alpha+1)\le 0$. We compute the [first moment](IsotropicDual/Moment.lean) by integration by parts and conclude that the [variance](IsotropicDual/Variance.lean) of $r^\alpha\bar\nabla h$ vanishes. The resulting constant vector is tangent to the sphere everywhere. Hence it vanishes. The second case follows by [polarity](IsotropicDual/Polar.lean).
+- **Theorem 1.1** · Taking $\alpha=q-n-1$ and $\varphi(r)=r^\alpha$, we obtain [(3.4)](IsotropicDual/Power.lean) since $\alpha(\alpha+1)\leq 0$. We compute the [first moment](IsotropicDual/Moment.lean) by integration by parts and conclude that the [variance](IsotropicDual/Variance.lean) of $r^\alpha\bar\nabla h$ vanishes. The resulting constant vector is tangent to the sphere everywhere. Hence it vanishes. The second case follows by [polarity](IsotropicDual/Polar.lean).
 
 </details>
 
@@ -41,7 +41,13 @@ Lean 4 (`v4.37.0`) formalization of *On the uniqueness of solutions to the isotr
 
 ### 1. Equality in (2.5), p. 4
 
-Since (2.5) is invariant under adding constants to $f$, [equality holds](IsotropicDual/LocalBMEquality.lean#L156-L201) if and only if $f(x)=c+\langle x/h(x),w\rangle$ for some $c\in\mathbb R$ and $w\in\mathbb R^{n+1}$ (with $c=0$ when $\int f\thinspace dV=0$). The proof of Theorem 1.1 uses only the inequality (2.5), not its equality case.
+Since (2.5) is invariant under adding constants to $f$, [equality holds](IsotropicDual/LocalBMEquality.lean#L156-L201) if and only if
+
+$$
+f(x)=c+\left\langle \frac{x}{h(x)},w\right\rangle
+$$
+
+for some $c\in\mathbb R$ and $w\in\mathbb R^{n+1}$ (with $c=0$ when $\int f\thinspace dV=0$). The proof of Theorem 1.1 uses only the inequality (2.5), not its equality case.
 
 ### 2. Theorem 3.1, p. 4
 
